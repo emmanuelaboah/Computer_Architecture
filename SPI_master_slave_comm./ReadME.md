@@ -1,15 +1,14 @@
+# SPI between two PIC boards
 
-## Project Overview 
-In this project, two Microstick boards were connected together as master-slave using SPI communication.  
-The first PCI board(master) sends a byte to the slave PIC. The slave PCI then changes a sequence of LEDs according to the recieved byte from the master.  
-The connection parallel connection between the two Microstick PIC board is shown below:
+The lab design uses two Microstick boards and an eight-LED binary display. The first board reads a command on port C. The second board uses that command to count up or down.
 
-![alt text](https://github.com/emmanuelaboah/Computer_Architecture/blob/master/SPI_master_slave_comm./spi.jpeg)
+![Two PIC boards connected for the SPI exercise](spi.jpeg)
 
-### Master PIC Microcontroller Program
-Use interrupts to detect if an input is available at port C and write an interrupt service routine, to read the value from the input pins, and send that number to the slave over its SDO1 line, and wait for the acknowledgment that the slave has read the data.
+| Step | Command board | Display board |
+| --- | --- | --- |
+| Input | Detect a change on port C | Wait for the command |
+| Transfer | Send one byte on SDO1 | Read the byte on SDI1 |
+| Acknowledgment | Indicate receipt with an LED | Send the acknowledgment on SDO1 |
+| Display | Wait for the next input | Update the eight LEDs in the selected direction |
 
-### Slave PIC Microcontroller Program:
-Read the values sent by the master on SDI1 pin of the slave. Send a signal of 111 to the master as an acknowledgement (using SDO1 pin of slave). Use one LED connected to the master PIC to show the acknowledgement.
-
-Develop subroutines for (i) a binary up counter, and (ii) a binary down counter. Connect eight LEDs to appropriate available port pins of the slave board to show the sequence of counters. Implement 1 second delay between LED on and LED off during the sequences.
+This entry documents the wiring and intended exchange. The [LED controller](../LED%20Blinking/) and [intersection controller](../Traffic_light_intersection/) include C source.
